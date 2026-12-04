@@ -1,0 +1,49 @@
+@keyframes nf-route-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes nf-pin-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes nf-car-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.nf-route-flow {
+  animation: nf-route-flow 1.6s linear infinite;
+}
+
+.nf-pin-bob {
+  animation: nf-pin-bob 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+}
+
+.nf-car-drift {
+  animation: nf-car-drift 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-route-flow,
+  .nf-pin-bob,
+  .nf-car-drift {
+    animation: none;
+  }
+}

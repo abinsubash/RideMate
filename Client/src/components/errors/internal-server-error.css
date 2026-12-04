@@ -1,0 +1,25 @@
+@keyframes ise-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+.ise-pulse {
+  animation: ise-pulse 2.4s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ise-pulse {
+    animation: none;
+    opacity: 0.25;
+  }
+}

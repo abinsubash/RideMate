@@ -1,1 +1,65 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", sans-serif;
+
+  --color-ocean-deep: #063b56;
+  --color-ocean: #0878d1;
+  --color-ocean-cyan: #20b8e8;
+  --color-amber-brand: #ffb703;
+  --color-canvas: #f4f8fc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-ink: #263b50;
+  --color-ink-muted: #647789;
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  --color-brand: #0878d1;
+  --color-brand-dark: #063b56;
+  --color-brand-tint: #edf7ff;
+  --color-line: #e2e8f0;
+  --color-amber-tint: #fff7d6;
+
+  --color-dark-bg: #0a1424;
+  --color-dark-surface: #101f33;
+  --color-dark-raised: #172941;
+  --color-dark-border: #263b55;
+  --color-dark-text: #eaf2fa;
+  --color-dark-muted: #a5b5c8;
+  --color-dark-primary: #35c5f2;
+  --color-dark-footer: #07101d;
+  --color-dark-amber: #ffb703;
+  --color-dark-success: #34d399;
+  --color-dark-error: #f87171;
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: #f4f8fc;
+  color: #263b50;
+  font-family: "Poppins", sans-serif;
+}
