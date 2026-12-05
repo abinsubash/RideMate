@@ -14,7 +14,7 @@ export default function SignupIllustration() {
       </div>
 
       <div
-        className="hidden overflow-hidden rounded-2xl border border-border bg-white shadow-sm lg:block"
+        className="hidden overflow-hidden rounded-2xl border border-border bg-surface shadow-sm lg:block"
         role="img"
         aria-label="Two commuters sharing a car along a route between map pins"
       >

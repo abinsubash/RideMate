@@ -9,11 +9,16 @@ import PasswordStrength from "./PasswordStrength";
 import { useSignupForm } from "../hooks/useSignupForm";
 import type { CreateAccountRequest, Gender } from "../types/auth.types";
 import axios from "axios";
+import GoogleAuthButton from "./GoogleAuthButton";
 interface SignupFormProps {
   onCreateAccount: (payload: CreateAccountRequest) => Promise<void>;
+  onGoogleLogin: (idToken: string) => Promise<void>;
 }
 
-export default function SignupForm({ onCreateAccount }: SignupFormProps) {
+export default function SignupForm({
+  onCreateAccount,
+  onGoogleLogin,
+}: SignupFormProps) {
   const { fields, errors, changeField, touchField, validate } = useSignupForm();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
@@ -279,32 +284,14 @@ export default function SignupForm({ onCreateAccount }: SignupFormProps) {
             <span className="h-px flex-1 bg-border" />
           </div>
 
-          <Button
-            type="button"
-            variant="secondary"
-            disabled
-            title="Google OAuth is not configured"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="#4285F4"
-                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-              />
-              <path
-                fill="#34A853"
-                d="M12 24c3.3 0 6.08-1.09 8.11-2.96l-3.88-3.05c-1.08.73-2.46 1.16-4.23 1.16-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.2 24 12 24z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M5.02 14.01c-.25-.73-.39-1.51-.39-2.31s.14-1.58.39-2.31V6.25H1.01C.37 7.53 0 8.97 0 10.5s.37 2.97 1.01 4.25l4.01-2.74z"
-              />
-              <path
-                fill="#EA4335"
-                d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.2 0 3.05 2.8 1.01 6.85l4.01 3.14C6 6.94 8.75 4.75 12 4.75z"
-              />
-            </svg>
-            Continue with Google (unavailable)
-          </Button>
+          <div className="flex justify-center">
+            <GoogleAuthButton
+              onSuccess={onGoogleLogin}
+              onError={() => {
+                setFormError("Google sign-in failed. Please try again.");
+              }}
+            />
+          </div>
 
           <p className="text-center text-sm text-ink-muted">
             Already have an account?{" "}

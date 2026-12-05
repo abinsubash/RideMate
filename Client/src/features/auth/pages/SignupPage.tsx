@@ -6,7 +6,8 @@ import SignupIllustration from "../components/SignupIllustration";
 import SignupSuccess from "../components/SignupSuccess";
 import { authService } from "../services/auth.service";
 import type { CreateAccountRequest } from "../types/auth.types";
-
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/useAuth";
 type SignupStep = "signup" | "otp" | "success";
 
 export default function SignupPage() {
@@ -14,14 +15,21 @@ export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [formVersion, setFormVersion] = useState(0);
-
+  const { login } = useAuth();
+  const navigate = useNavigate();
   async function createAccount(payload: CreateAccountRequest) {
     const pendingAccount = await authService.createPendingAccount(payload);
     setEmail(pendingAccount.email);
     setName(payload.name);
     setStep("otp");
   }
+  async function handleGoogleLogin(idToken: string): Promise<void> {
+    const response = await authService.googleLogin(idToken);
 
+    login(response.data.accessToken, response.data.user);
+
+    navigate("/", { replace: true });
+  }
   async function verifyEmailOtp(otp: string) {
     const verifiedAccount = await authService.verifyEmailOtp({ email, otp });
     setName(verifiedAccount.name);
@@ -50,7 +58,11 @@ export default function SignupPage() {
       navActionTo="/login"
     >
       <div hidden={step !== "signup"}>
-        <SignupForm key={formVersion} onCreateAccount={createAccount} />
+        <SignupForm
+          key={formVersion}
+          onCreateAccount={createAccount}
+          onGoogleLogin={handleGoogleLogin}
+        />
       </div>
       {step === "otp" && (
         <OtpVerification

@@ -56,7 +56,7 @@ export default function WhyRideMate() {
           {FEATURES.map((feature, index) => (
             <article
               key={feature.title}
-              className={`rounded-2xl border border-line bg-white p-6 shadow-sm ${index < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}
+              className={`rounded-2xl border border-line bg-surface p-6 shadow-sm ${index < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}
             >
               <span
                 className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl text-ocean ${feature.tint}`}

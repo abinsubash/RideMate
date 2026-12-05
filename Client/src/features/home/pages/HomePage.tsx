@@ -7,11 +7,17 @@ import WhyRideMate from "../components/WhyRideMate";
 import TrustIndicators from "../components/TrustIndicators";
 import Benefits from "../components/Benefits";
 import FAQ from "../components/FAQ";
-
+import { useAuth } from "../../auth/context/useAuth";
+import AuthenticatedNavbar from "../../../components/layout/AuthenticatedNavbar";
 export default function Home() {
+  const { isAuthenticated, isLoading } = useAuth();
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      {isLoading ? null : isAuthenticated ? (
+        <AuthenticatedNavbar />
+      ) : (
+        <Navbar />
+      )}
       <main className="flex-1">
         <Hero />
         <TrustIndicators />

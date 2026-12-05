@@ -32,6 +32,7 @@ const envSchema = z.object({
   REFRESH_TOKEN_EXPIRES_IN: z.string().default('7d'),
 
   CLIENT_URL: z.string().url().default('http://localhost:5173'),
+  GOOGLE_CLIENT_ID: z.string().min(1, 'Google Client ID is required'),
 });
 
 const result = envSchema.safeParse(process.env);

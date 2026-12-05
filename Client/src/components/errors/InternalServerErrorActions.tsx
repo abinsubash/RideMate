@@ -25,7 +25,7 @@ export default function InternalServerErrorActions({
           onClick={handleRetry}
           disabled={isRetrying}
           aria-busy={isRetrying}
-          className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-ocean px-6 text-sm font-semibold text-white transition-colors hover:bg-ocean-deep disabled:cursor-not-allowed disabled:opacity-70 ${focus}`}
+          className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-ocean px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70 ${focus}`}
         >
           {isRetrying && (
             <svg

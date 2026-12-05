@@ -6,9 +6,13 @@ import {
 
 interface PasswordStrengthProps {
   password: string;
+  mediumLabel?: string;
 }
 
-export default function PasswordStrength({ password }: PasswordStrengthProps) {
+export default function PasswordStrength({
+  password,
+  mediumLabel = "Good",
+}: PasswordStrengthProps) {
   const checks = getPasswordRequirements(password);
   const score = checks.filter(Boolean).length;
   const activeBars =
@@ -19,7 +23,7 @@ export default function PasswordStrength({ password }: PasswordStrengthProps) {
       : score <= 2
         ? "Weak"
         : score <= 4
-          ? "Good"
+          ? mediumLabel
           : "Strong";
   const barColor =
     score <= 2 ? "bg-error" : score <= 4 ? "bg-amber-brand" : "bg-success";

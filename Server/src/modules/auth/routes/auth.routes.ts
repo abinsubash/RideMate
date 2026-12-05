@@ -10,6 +10,7 @@ import {
   verifyEmailOtpSchema,
   resendEmailOtpSchema,
   loginSchema,
+  googleLoginSchema,
 } from '../schemas/auth.schema.js';
 import {
   forgotPasswordSchema,
@@ -33,15 +34,7 @@ router.post(
 router.post('/login', validate(loginSchema), authController.login);
 router.post('/refresh', authController.refresh);
 router.post('/logout', authController.logout);
-router.get('/me', authenticate, (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'Authentication successful',
-    data: {
-      user: req.user,
-    },
-  });
-});
+router.get('/me', authenticate, authController.me);
 router.get(
   '/passenger-test',
   authenticate,
@@ -81,4 +74,6 @@ router.post(
   validate(resetPasswordSchema),
   authController.resetPassword,
 );
+router.post('/google', validate(googleLoginSchema), authController.googleLogin);
+
 export default router;

@@ -233,7 +233,7 @@ export function CookieConsentProvider({
               <button
                 type="button"
                 onClick={chooseAll}
-                className="rounded-full bg-ocean px-4 py-2 text-xs font-semibold text-white hover:bg-ocean-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+                className="rounded-full bg-ocean px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
               >
                 Accept all
               </button>
@@ -253,7 +253,7 @@ export function CookieConsentProvider({
             role="dialog"
             aria-modal="true"
             aria-labelledby="cookie-title"
-            className="my-auto flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
+            className="my-auto flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-border bg-raised shadow-2xl"
           >
             <header className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
               <div className="flex min-w-0 items-center gap-3">
@@ -380,7 +380,7 @@ export function CookieConsentProvider({
               <button
                 type="button"
                 onClick={() => saveConsent("custom", draft)}
-                className="rounded-full bg-ocean px-5 py-2 text-xs font-semibold text-white hover:bg-ocean-deep"
+                className="rounded-full bg-ocean px-5 py-2 text-xs font-semibold text-primary-foreground hover:bg-brand-dark"
               >
                 Save preferences
               </button>

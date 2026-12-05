@@ -37,7 +37,7 @@ const QUESTIONS = [
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number>(0);
   return (
-    <section id="faq" className="bg-white py-16 lg:py-24">
+    <section id="faq" className="bg-surface py-16 lg:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-4">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-ocean">

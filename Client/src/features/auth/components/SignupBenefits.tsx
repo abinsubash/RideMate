@@ -12,7 +12,7 @@ export default function SignupBenefits() {
       {BENEFITS.map((benefit) => (
         <li key={benefit.label} className="flex items-center gap-4">
           <span
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${benefit.highlight ? "bg-amber-brand/20 text-ocean-deep" : "bg-brand-tint text-ocean"}`}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${benefit.highlight ? "bg-amber-brand/20 text-ink" : "bg-brand-tint text-ocean"}`}
             aria-hidden="true"
           >
             <Icon name={benefit.icon} className="text-xl" />

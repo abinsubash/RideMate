@@ -12,7 +12,7 @@ export default function Logo({ light = false }: LogoProps) {
       className="flex w-fit items-center gap-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       <span
-        className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white shadow-sm"
+        className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-primary-foreground shadow-sm"
         aria-hidden="true"
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">

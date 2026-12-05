@@ -39,9 +39,9 @@ export default function Benefits() {
           {BENEFITS.map((benefit) => (
             <article
               key={benefit.title}
-              className="group rounded-2xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ocean-cyan/60 hover:shadow-lg"
+              className="group rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ocean-cyan/60 hover:shadow-lg"
             >
-              <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-ocean transition-colors group-hover:bg-ocean group-hover:text-white">
+              <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-ocean transition-colors group-hover:bg-ocean group-hover:text-primary-foreground">
                 <Icon name={benefit.icon} className="text-2xl" />
               </span>
               <h3 className="text-lg font-semibold text-ink">

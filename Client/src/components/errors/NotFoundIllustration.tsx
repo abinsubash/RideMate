@@ -6,7 +6,7 @@ const DETOUR = "M280 180 C340 180 360 250 440 270";
 export default function NotFoundIllustration() {
   return (
     <div className="w-full max-w-xl" aria-hidden="true">
-      <div className="select-none text-center text-[7rem] font-bold leading-none text-ocean-deep sm:text-[9rem] lg:text-[10rem]">
+      <div className="select-none text-center text-[7rem] font-bold leading-none text-ink sm:text-[9rem] lg:text-[10rem]">
         404
       </div>
 

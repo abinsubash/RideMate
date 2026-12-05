@@ -1,5 +1,6 @@
 import Logo from "../../branding/Logo";
 import Icon from "../../ui/Icon";
+import ThemeToggleButton from "../../theme/ThemeToggleButton";
 import type {
   DriverAvailability,
   NavigationLink,
@@ -101,6 +102,7 @@ export default function NavigationBar({
               {availabilityControl}
               {modeAction}
               <NotificationMenu notifications={notifications} />
+              <ThemeToggleButton />
               <ProfileMenu
                 user={user}
                 menuLinks={profileLinks}
@@ -110,23 +112,26 @@ export default function NavigationBar({
             </div>
           </div>
 
-          <button
-            type="button"
-            aria-label={
-              isMobileMenuOpen
-                ? "Close navigation menu"
-                : "Open navigation menu"
-            }
-            aria-expanded={isMobileMenuOpen}
-            aria-controls={`${mode}-mobile-navigation`}
-            onClick={toggleMobileMenu}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean md:hidden"
-          >
-            <Icon
-              name={isMobileMenuOpen ? "close" : "menu"}
-              className="text-2xl"
-            />
-          </button>
+          <div className="flex items-center gap-1 md:hidden">
+            <ThemeToggleButton />
+            <button
+              type="button"
+              aria-label={
+                isMobileMenuOpen
+                  ? "Close navigation menu"
+                  : "Open navigation menu"
+              }
+              aria-expanded={isMobileMenuOpen}
+              aria-controls={`${mode}-mobile-navigation`}
+              onClick={toggleMobileMenu}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+            >
+              <Icon
+                name={isMobileMenuOpen ? "close" : "menu"}
+                className="text-2xl"
+              />
+            </button>
+          </div>
         </div>
 
         <div

@@ -23,5 +23,25 @@ apiClient.interceptors.request.use((config) => {
 
   return config;
 });
+// Normalize API errors
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error: unknown) => {
+    if (axios.isAxiosError(error)) {
+      const responseData = error.response?.data as
+        { message?: unknown } | undefined;
 
+      const message =
+        typeof responseData?.message === "string"
+          ? responseData.message
+          : error.response
+            ? "Something went wrong. Please try again."
+            : "Unable to connect to the server. Please check your connection.";
+
+      return Promise.reject(new Error(message));
+    }
+
+    return Promise.reject(error);
+  },
+);
 export default apiClient;

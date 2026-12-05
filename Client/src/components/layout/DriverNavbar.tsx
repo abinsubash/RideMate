@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Logo from "../branding/Logo";
 import NavigationBar from "../navigation/shared/NavigationBar";
+import ThemeToggleButton from "../theme/ThemeToggleButton";
 import type {
   DriverAvailability,
   NavigationLink,
@@ -40,6 +41,7 @@ export default function DriverNavbar({
             <p role="status" className="text-sm text-ink-muted">
               Driver mode is available after verification approval.
             </p>
+            <ThemeToggleButton />
             <Link
               to="/"
               className="rounded-lg px-3 py-2 text-sm font-semibold text-ocean hover:bg-brand-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean"

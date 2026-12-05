@@ -45,3 +45,9 @@ export const loginSchema = z.object({
 export const resendEmailOtpSchema = z.object({
   body: resendEmailOtpBodySchema,
 });
+const googleLoginBodySchema = z.object({
+  idToken: z.string().min(1, 'Google ID token is required'),
+});
+export const googleLoginSchema = z.object({
+  body: googleLoginBodySchema,
+});

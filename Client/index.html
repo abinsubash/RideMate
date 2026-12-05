@@ -15,6 +15,15 @@
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RideMate | Share the ride. Split the cost.</title>
+    <script>
+      try {
+        if (localStorage.getItem("ridemate_theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (error) {
+        console.error("Could not read the selected theme.", error);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -20,7 +20,7 @@ export default function NotFoundActions() {
     <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center lg:justify-start">
       <Link
         to="/"
-        className={`inline-flex min-h-12 items-center justify-center rounded-xl bg-ocean px-6 text-sm font-semibold text-white transition-colors hover:bg-ocean-deep ${focus}`}
+        className={`inline-flex min-h-12 items-center justify-center rounded-xl bg-ocean px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-dark ${focus}`}
       >
         Back to Home
       </Link>

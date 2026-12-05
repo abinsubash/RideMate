@@ -11,7 +11,7 @@ export default function TrustIndicators() {
   return (
     <section
       aria-label="RideMate benefits"
-      className="border-b border-line bg-white"
+      className="border-b border-line bg-surface"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-line px-5 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4 lg:px-8">
         {ITEMS.map((item) => (

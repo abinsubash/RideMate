@@ -1,27 +1,60 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+/* eslint-disable react-refresh/only-export-components */
+import type { ButtonHTMLAttributes } from "react";
+
+type ButtonVariant =
+  "default" | "outline" | "secondary" | "ghost" | "destructive" | "link";
+type ButtonSize = "default" | "sm" | "lg" | "icon" | "icon-lg";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  children: ReactNode;
-  variant?: "primary" | "secondary";
+  variant?: ButtonVariant;
+  size?: ButtonSize;
 }
 
-export default function Button({
-  children,
-  variant = "primary",
-  className = "",
+const baseClass =
+  "inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+
+const variantClasses: Record<ButtonVariant, string> = {
+  default:
+    "h-12 w-full gap-2 bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary/90",
+  outline: "border-border bg-background hover:bg-muted hover:text-foreground",
+  secondary:
+    "h-12 w-full gap-2 bg-secondary px-4 text-secondary-foreground hover:bg-secondary/80",
+  ghost: "hover:bg-muted hover:text-foreground",
+  destructive: "bg-destructive/10 text-destructive hover:bg-destructive/20",
+  link: "text-primary underline-offset-4 hover:underline",
+};
+
+const sizeClasses: Record<ButtonSize, string> = {
+  default: "h-12 px-4",
+  sm: "h-8 px-3 text-xs",
+  lg: "h-11 px-6",
+  icon: "size-8",
+  "icon-lg": "size-9",
+};
+
+export function buttonVariants({
+  variant = "default",
+  size = "default",
+  className,
+}: Pick<ButtonProps, "variant" | "size" | "className"> = {}) {
+  return [baseClass, variantClasses[variant], sizeClasses[size], className]
+    .filter(Boolean)
+    .join(" ");
+}
+
+export function Button({
+  className,
+  variant = "default",
+  size = "default",
   ...props
 }: ButtonProps) {
-  const variantClasses =
-    variant === "primary"
-      ? "bg-amber-brand text-ocean-deep hover:bg-amber-brand/90"
-      : "border border-border bg-surface text-ink hover:bg-canvas";
-
   return (
     <button
-      className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean disabled:cursor-not-allowed disabled:opacity-60 ${variantClasses} ${className}`}
+      data-slot="button"
+      className={buttonVariants({ variant, size, className })}
       {...props}
-    >
-      {children}
-    </button>
+    />
   );
 }
+
+export default Button;

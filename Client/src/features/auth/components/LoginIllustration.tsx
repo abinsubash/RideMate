@@ -17,7 +17,7 @@ export default function LoginIllustration() {
       </div>
 
       <div
-        className="hidden overflow-hidden rounded-2xl border border-border bg-white shadow-sm lg:block"
+        className="hidden overflow-hidden rounded-2xl border border-border bg-surface shadow-sm lg:block"
         role="img"
         aria-label="Illustration of a shared car journey travelling along a route between two locations"
       >

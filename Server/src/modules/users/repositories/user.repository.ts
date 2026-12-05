@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
 import { User } from '../models/user.model.js';
 import type { CurrentRole, IUser, UserRole } from '../types/user.types.js';
-
+import type { UpdateProfileInput } from '../schemas/user.schema.js';
 export const userRepository = {
   findByEmail: (email: string) => {
     return User.findOne({ email: email.toLowerCase() }).exec();
@@ -21,21 +21,21 @@ export const userRepository = {
     return User.findByIdAndUpdate(
       userId,
       { email_verified: verified },
-      { new: true, runValidators: true },
+      { returnDocument: 'after', runValidators: true },
     ).exec();
   },
   addRole: async (userId: string, role: UserRole) => {
     return User.findByIdAndUpdate(
       userId,
       { $addToSet: { roles: role } },
-      { new: true, runValidators: true },
+      { returnDocument: 'after', runValidators: true },
     ).exec();
   },
   updateCurrentRole: async (userId: string, currentRole: CurrentRole) => {
     return User.findByIdAndUpdate(
       userId,
       { current_role: currentRole },
-      { new: true, runValidators: true },
+      { returnDocument: 'after', runValidators: true },
     ).exec();
   },
   findByEmailForLogin: async (email: string) => {
@@ -67,7 +67,49 @@ export const userRepository = {
     return User.findByIdAndUpdate(
       userId,
       { password_hash: passwordHash },
-      { new: true, runValidators: true },
+      { returnDocument: 'after', runValidators: true },
     ).exec();
+  },
+  findByGoogleId: async (googleId: string) => {
+    return User.findOne({ google_id: googleId }).exec();
+  },
+
+  createForGoogle: async (
+    data: Pick<IUser, 'name' | 'email' | 'google_id' | 'terms_accepted_at'> & {
+      avatar_url?: string;
+    },
+  ) => {
+    return User.create({
+      ...data,
+      email_verified: true,
+      roles: ['PASSENGER'],
+      current_role: 'PASSENGER',
+      status: 'ACTIVE',
+    });
+  },
+
+  linkGoogleAccount: async (userId: string, googleId: string) => {
+    return User.findByIdAndUpdate(
+      userId,
+      { google_id: googleId },
+      { returnDocument: 'after', runValidators: true },
+    ).exec();
+  },
+  updateProfile: async (userId: string, data: UpdateProfileInput) => {
+    return User.findByIdAndUpdate(
+      userId,
+      { $set: data },
+      {
+        returnDocument: 'after',
+        runValidators: true,
+      },
+    ).exec();
+  },
+  findByIdWithPassword: async (userId: string) => {
+    if (!Types.ObjectId.isValid(userId)) {
+      return null;
+    }
+
+    return User.findById(userId).select('+password_hash').exec();
   },
 };

@@ -19,13 +19,17 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setAccessToken(token);
     setUser(authenticatedUser);
   }
-
-  function logout() {
-    setAccessTokenState(null);
-    setAccessToken(null);
-    setUser(null);
+  async function logout() {
+    try {
+      await authService.logout();
+    } catch {
+      // Continue with local logout even if the server request fails.
+    } finally {
+      setAccessTokenState(null);
+      setAccessToken(null);
+      setUser(null);
+    }
   }
-
   useEffect(() => {
     let isMounted = true;
 
@@ -63,4 +67,5 @@ export function AuthProvider({ children }: AuthProviderProps) {
     logout,
   };
 
-return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;}
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}

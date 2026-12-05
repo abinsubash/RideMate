@@ -3,17 +3,30 @@ import { redisClient } from '../../../infrastructure/redis/redis.client.js';
 
 const REFRESH_TOKEN_EXPIRY_SECONDS = 7 * 24 * 60 * 60;
 
-const getRefreshTokenKey = (token: string): string => {
-  const hashedToken = createHash('sha256').update(token).digest('hex');
+const hashToken = (token: string): string => {
+  return createHash('sha256').update(token).digest('hex');
+};
 
-  return `auth:refresh-token:${hashedToken}`;
+const getRefreshTokenKey = (token: string): string => {
+  return `auth:refresh-token:${hashToken(token)}`;
+};
+
+const getUserSessionsKey = (userId: string): string => {
+  return `auth:user-sessions:${userId}`;
 };
 
 export const refreshTokenService = {
   save: async (token: string, userId: string): Promise<void> => {
-    await redisClient.set(getRefreshTokenKey(token), userId, {
-      EX: REFRESH_TOKEN_EXPIRY_SECONDS,
-    });
+    const hashedToken = hashToken(token);
+    const tokenKey = getRefreshTokenKey(token);
+    const sessionsKey = getUserSessionsKey(userId);
+
+    await redisClient
+      .multi()
+      .set(tokenKey, userId, { EX: REFRESH_TOKEN_EXPIRY_SECONDS })
+      .sAdd(sessionsKey, hashedToken)
+      .expire(sessionsKey, REFRESH_TOKEN_EXPIRY_SECONDS)
+      .exec();
   },
 
   exists: async (token: string): Promise<boolean> => {
@@ -23,6 +36,26 @@ export const refreshTokenService = {
   },
 
   revoke: async (token: string): Promise<void> => {
-    await redisClient.del(getRefreshTokenKey(token));
+    const tokenKey = getRefreshTokenKey(token);
+    const userId = await redisClient.get(tokenKey);
+
+    await redisClient.del(tokenKey);
+
+    if (userId) {
+      await redisClient.sRem(getUserSessionsKey(userId), hashToken(token));
+    }
+  },
+
+  revokeAll: async (userId: string): Promise<void> => {
+    const sessionsKey = getUserSessionsKey(userId);
+    const tokenHashes = await redisClient.sMembers(sessionsKey);
+
+    if (tokenHashes.length > 0) {
+      const tokenKeys = tokenHashes.map((hash) => `auth:refresh-token:${hash}`);
+
+      await redisClient.del(tokenKeys);
+    }
+
+    await redisClient.del(sessionsKey);
   },
 };

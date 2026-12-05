@@ -102,7 +102,7 @@ export default function ProfileMenu({
         aria-label="Profile"
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`absolute right-0 top-14 z-50 w-64 overflow-hidden rounded-xl border border-border bg-surface shadow-xl transition-[opacity,transform] duration-150 ${
+        className={`absolute right-0 top-14 z-50 w-64 overflow-hidden rounded-xl border border-border bg-raised shadow-xl transition-[opacity,transform] duration-150 ${
           isOpen
             ? "translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-1 opacity-0"

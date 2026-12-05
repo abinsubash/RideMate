@@ -9,6 +9,8 @@ import { refreshService } from '../services/refresh.service.js';
 import { logoutService } from '../services/logout.service.js';
 import { forgotPasswordService } from '../services/forgotPassword.service.js';
 import { resetPasswordService } from '../services/resetPassword.service.js';
+import { googleAuthService } from '../services/googleAuth.service.js';
+import { getMeService } from '../../users/services/me/getMe.service.js';
 export const authController = {
   register: (async (req, res) => {
     console.log('api reached in bakend ');
@@ -120,6 +122,37 @@ export const authController = {
       success: true,
       message:
         'Password reset successfully. Please log in with your new password.',
+    });
+  }) satisfies RequestHandler,
+  googleLogin: (async (req, res) => {
+    const result = await googleAuthService.login(req.body);
+
+    res.cookie('refreshToken', result.refreshToken, {
+      httpOnly: true,
+      secure: env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      path: '/api/v1/auth',
+    });
+
+    res.status(200).json({
+      success: true,
+      message: 'Google authentication successful',
+      data: {
+        accessToken: result.accessToken,
+        user: result.user,
+      },
+    });
+  }) satisfies RequestHandler,
+  me: (async (req, res) => {
+    const user = await getMeService.execute(req.user!.userId);
+
+    res.status(200).json({
+      success: true,
+      message: 'Profile fetched successfully',
+      data: {
+        user,
+      },
     });
   }) satisfies RequestHandler,
 };

@@ -63,7 +63,7 @@ export default function HowItWorks() {
   const activeTab = TABS.find((tab) => tab.id === activeId) ?? TABS[0];
 
   return (
-    <section id="how-it-works" className="bg-white py-16 lg:py-24">
+    <section id="how-it-works" className="bg-surface py-16 lg:py-24">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-9 px-5 lg:px-8">
         <div className="max-w-2xl text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-ocean">
@@ -88,7 +88,7 @@ export default function HowItWorks() {
               tabIndex={tab.id === activeId ? 0 : -1}
               type="button"
               onClick={() => setActiveId(tab.id)}
-              className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors lg:px-8 ${tab.id === activeId ? "bg-brand text-white shadow-sm" : "text-ink-muted hover:text-ink"}`}
+              className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors lg:px-8 ${tab.id === activeId ? "bg-brand text-primary-foreground shadow-sm" : "text-ink-muted hover:text-ink"}`}
             >
               {tab.label}
             </button>
@@ -103,7 +103,7 @@ export default function HowItWorks() {
           {activeTab.steps.map((step, index) => (
             <article
               key={step.title}
-              className="relative flex h-full flex-col rounded-2xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="relative flex h-full flex-col rounded-2xl border border-line bg-surface p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
               <div className="mb-5 flex items-center justify-between">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-ocean">

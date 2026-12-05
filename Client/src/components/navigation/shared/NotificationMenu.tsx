@@ -60,7 +60,7 @@ export default function NotificationMenu({
         aria-label="Notifications"
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`absolute right-0 top-12 z-50 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-border bg-surface shadow-xl transition-[opacity,transform] duration-150 ${
+        className={`absolute right-0 top-12 z-50 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-border bg-raised shadow-xl transition-[opacity,transform] duration-150 ${
           isOpen
             ? "translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-1 opacity-0"

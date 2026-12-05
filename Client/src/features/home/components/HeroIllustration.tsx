@@ -5,7 +5,7 @@ export default function HeroIllustration() {
   return (
     <div className="w-full max-w-sm rounded-3xl border border-ocean-cyan/40 bg-ocean-deep p-3 shadow-2xl">
       <div className="overflow-hidden rounded-2xl bg-canvas">
-        <div className="flex items-center justify-between border-b border-line bg-white px-4 py-3">
+        <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-green-600" />
             <span className="text-base font-semibold">Live route</span>
@@ -67,16 +67,16 @@ export default function HeroIllustration() {
               <circle cx="28" cy="24" r="4" fill="#FFB703" />
             </g>
           </svg>
-          <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-1 shadow-sm">
+          <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 shadow-sm">
             <Icon name="schedule" className="text-brand" />
             <span className="text-xs font-medium">12 min away</span>
           </div>
         </div>
 
-        <div className="space-y-2 bg-white p-4">
+        <div className="space-y-2 bg-surface p-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-base font-semibold text-white">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-base font-semibold text-primary-foreground">
                 D
               </span>
               <div>

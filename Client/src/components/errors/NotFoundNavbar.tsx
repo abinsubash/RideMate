@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo from "../branding/Logo";
+import ThemeToggleButton from "../theme/ThemeToggleButton";
 
 const linkClass =
   "rounded-lg px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-ocean focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean";
@@ -13,6 +14,7 @@ export default function NotFoundNavbar() {
       >
         <Logo />
         <div className="flex items-center gap-1">
+          <ThemeToggleButton />
           <Link to="/" className={linkClass}>
             Home
           </Link>
