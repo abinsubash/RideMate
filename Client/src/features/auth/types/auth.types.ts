@@ -50,6 +50,7 @@ export interface AuthUser {
   current_role: string;
   email_verified: boolean;
   phone_verified: boolean;
+  has_password: boolean;
   created_at?: string;
 }
 

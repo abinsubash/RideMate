@@ -1,5 +1,16 @@
+
 import { z } from 'zod';
 import { GENDERS } from '../types/user.types.js';
+
+// Shared password validation for Set Password and Change Password.
+const newPasswordSchema = z
+  .string()
+  .min(8, 'New password must contain at least 8 characters')
+  .max(72, 'New password cannot exceed 72 characters')
+  .regex(/[A-Z]/, 'Include at least one uppercase letter')
+  .regex(/[a-z]/, 'Include at least one lowercase letter')
+  .regex(/\d/, 'Include at least one number')
+  .regex(/[^A-Za-z0-9]/, 'Include at least one special character');
 
 export const updateProfileSchema = z
   .object({
@@ -52,11 +63,7 @@ export const changePasswordSchema = z
     body: z
       .object({
         current_password: z.string().min(1, 'Current password is required'),
-
-        new_password: z
-          .string()
-          .min(8, 'New password must contain at least 8 characters')
-          .max(72, 'New password cannot exceed 72 characters'),
+        new_password: newPasswordSchema,
       })
       .strict()
       .refine((data) => data.current_password !== data.new_password, {
@@ -70,3 +77,18 @@ export const changePasswordSchema = z
   .strict();
 
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>['body'];
+
+export const setPasswordSchema = z
+  .object({
+    body: z
+      .object({
+        new_password: newPasswordSchema,
+      })
+      .strict(),
+
+    params: z.object({}).optional(),
+    query: z.object({}).optional(),
+  })
+  .strict();
+
+export type SetPasswordInput = z.infer<typeof setPasswordSchema>['body'];

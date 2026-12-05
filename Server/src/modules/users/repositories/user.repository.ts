@@ -112,4 +112,23 @@ export const userRepository = {
 
     return User.findById(userId).select('+password_hash').exec();
   },
+  setPasswordIfNotExists: async (
+  userId: string,
+  passwordHash: string,
+) => {
+  return User.findOneAndUpdate(
+    {
+      _id: userId,
+      $or: [
+        { password_hash: { $exists: false } },
+        { password_hash: null },
+      ],
+    },
+    { $set: { password_hash: passwordHash } },
+    {
+      returnDocument: 'after',
+      runValidators: true,
+    },
+  ).exec();
+},
 };

@@ -35,7 +35,7 @@ export default function ProfilePage() {
   const [passwordError, setPasswordError] = useState("");
   const { logout } = useAuth();
   const { openPreferences } = useCookieConsent();
-
+  const [hasPassword, setHasPassword] = useState(false);
   const handleCloseDialog = useCallback(() => {
     setDialog(null);
     setSaveError("");
@@ -99,6 +99,28 @@ export default function ProfilePage() {
       setIsChangingPassword(false);
     }
   }
+  async function handleSetPassword(data: { new_password: string }) {
+    setIsChangingPassword(true);
+    setPasswordError("");
+
+    try {
+      await authService.setPassword(data);
+
+      setDialog(null);
+      setPasswordError("");
+
+      // The backend revokes all refresh tokens after setting a password.
+      await logout();
+    } catch (error) {
+      setPasswordError(
+        error instanceof Error
+          ? error.message
+          : "Unable to set your password. Please try again.",
+      );
+    } finally {
+      setIsChangingPassword(false);
+    }
+  }
   useEffect(() => {
     let isMounted = true;
 
@@ -108,6 +130,7 @@ export default function ProfilePage() {
 
         if (isMounted) {
           setProfile(mapAuthUserToProfile(response.data.user));
+          setHasPassword(response.data.user.has_password);
           setError(false);
         }
       } catch {
@@ -180,6 +203,7 @@ export default function ProfilePage() {
 
               <aside>
                 <ProfileActionsCard
+                  hasPassword={hasPassword}
                   onEdit={() => setDialog("edit")}
                   onOpenPassword={() => setDialog("password")}
                   onOpenCookiePreferences={openPreferences}
@@ -220,6 +244,8 @@ export default function ProfilePage() {
         profile={profile}
         penalties={[]}
         isSaving={isSaving}
+        hasPassword={hasPassword}
+        onSetPassword={handleSetPassword}
         saveError={saveError}
         isChangingPassword={isChangingPassword}
         passwordError={passwordError}

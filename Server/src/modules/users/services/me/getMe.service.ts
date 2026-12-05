@@ -3,7 +3,7 @@ import { userRepository } from '../../repositories/user.repository.js';
 
 export const getMeService = {
   execute: async (userId: string) => {
-    const user = await userRepository.findById(userId);
+    const user = await userRepository.findByIdWithPassword(userId);
 
     if (!user || user.status !== 'ACTIVE') {
       throw new AppError('User not found or account is inactive', 404);
@@ -14,6 +14,7 @@ export const getMeService = {
       name: user.name,
       email: user.email,
       phone: user.phone ?? '',
+      has_password: Boolean(user.password_hash),
       gender: user.gender,
       date_of_birth: user.date_of_birth,
       location: user.location ?? '',

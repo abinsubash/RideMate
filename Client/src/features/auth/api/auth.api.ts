@@ -127,4 +127,12 @@ export const authApi = {
 
     return response.data;
   },
+  setPassword: async (data: { new_password: string }): Promise<ApiResponse> => {
+  const response = await apiClient.patch<ApiResponse>(
+    "/users/me/password/set",
+    data,
+  );
+
+  return response.data;
+},
 };

@@ -7,6 +7,7 @@ import {
 } from "react";
 import Icon from "../../../components/ui/Icon";
 import type { ProfileDetails, ProfilePenalty } from "../types/profile.types";
+import { passwordFieldsSchema } from "../schemas/password.schema";
 export type ProfileDialogName =
   "edit" | "password" | "delete" | "penalties" | null;
 
@@ -18,7 +19,11 @@ interface ChangePasswordFields {
   current_password: string;
   new_password: string;
 }
+interface SetPasswordFields {
+  new_password: string;
+}
 interface ProfileDialogsProps {
+  hasPassword: boolean;
   dialog: ProfileDialogName;
   profile: ProfileDetails;
   penalties: ProfilePenalty[];
@@ -27,6 +32,7 @@ interface ProfileDialogsProps {
   onClose: () => void;
   onSave: (updates: ProfileUpdateFields) => void;
   onChangePassword: (data: ChangePasswordFields) => Promise<void>;
+  onSetPassword: (data: SetPasswordFields) => Promise<void>;
   isChangingPassword: boolean;
   passwordError: string;
 }
@@ -96,6 +102,7 @@ const currency = new Intl.NumberFormat("en-IN", {
 });
 
 export default function ProfileDialogs({
+  hasPassword,
   dialog,
   profile,
   penalties,
@@ -106,6 +113,7 @@ export default function ProfileDialogs({
   onClose,
   onSave,
   onChangePassword,
+  onSetPassword,
 }: ProfileDialogsProps) {
   const [name, setName] = useState(profile.name);
   const [phone, setPhone] = useState(profile.phone);
@@ -115,6 +123,7 @@ export default function ProfileDialogs({
   const [bio, setBio] = useState(profile.bio);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [newPasswordError, setNewPasswordError] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
   // Load the latest profile values whenever the edit dialog opens.
@@ -122,22 +131,36 @@ export default function ProfileDialogs({
   async function handlePasswordSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    // Clear previous validation errors.
+    setNewPasswordError("");
     setConfirmPasswordError("");
 
-    if (newPassword !== confirmPassword) {
-      setConfirmPasswordError("New passwords do not match.");
-      return;
-    }
-
-    if (newPassword.length < 8) {
-      setConfirmPasswordError("Password must contain at least 8 characters.");
-      return;
-    }
-
-    await onChangePassword({
-      current_password: currentPassword,
-      new_password: newPassword,
+    // Validate both password fields using Zod.
+    const result = passwordFieldsSchema.safeParse({
+      newPassword,
+      confirmPassword,
     });
+
+    if (!result.success) {
+      const errors = result.error.flatten().fieldErrors;
+
+      setNewPasswordError(errors.newPassword?.[0] ?? "");
+      setConfirmPasswordError(errors.confirmPassword?.[0] ?? "");
+
+      return;
+    }
+
+    // Submit only after validation succeeds.
+    if (hasPassword) {
+      await onChangePassword({
+        current_password: currentPassword,
+        new_password: newPassword,
+      });
+    } else {
+      await onSetPassword({
+        new_password: newPassword,
+      });
+    }
   }
   if (dialog === "edit") {
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -275,7 +298,10 @@ export default function ProfileDialogs({
   }
   if (dialog === "password") {
     return (
-      <Dialog title="Change password" onClose={onClose}>
+      <Dialog
+        title={hasPassword ? "Change password" : "Set password"}
+        onClose={onClose}
+      >
         <form className="space-y-4" onSubmit={handlePasswordSubmit}>
           {passwordError && (
             <p
@@ -286,30 +312,40 @@ export default function ProfileDialogs({
             </p>
           )}
 
-          <label className="block text-sm font-medium text-ink">
-            Current password
-            <input
-              type="password"
-              value={currentPassword}
-              onChange={(event) => setCurrentPassword(event.target.value)}
-              required
-              autoComplete="current-password"
-              className="mt-1.5 min-h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            />
-          </label>
+          {hasPassword && (
+            <label className="block text-sm font-medium text-ink">
+              Current password
+              <input
+                type="password"
+                value={currentPassword}
+                onChange={(event) => setCurrentPassword(event.target.value)}
+                required
+                autoComplete="current-password"
+                className="mt-1.5 min-h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </label>
+          )}
 
           <label className="block text-sm font-medium text-ink">
             New password
             <input
               type="password"
               value={newPassword}
-              onChange={(event) => setNewPassword(event.target.value)}
+              onChange={(event) => {
+                setNewPassword(event.target.value);
+                setNewPasswordError("");
+              }}
               minLength={8}
               maxLength={72}
               required
               autoComplete="new-password"
               className="mt-1.5 min-h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
+            {newPasswordError && (
+              <p role="alert" className="mt-1 text-sm text-red-500">
+                {newPasswordError}
+              </p>
+            )}
             <span className="mt-1 block text-xs text-ink-muted">
               Use at least 8 characters.
             </span>
@@ -353,7 +389,13 @@ export default function ProfileDialogs({
               disabled={isChangingPassword}
               className="min-h-11 rounded-lg bg-ocean px-4 text-sm font-semibold text-primary-foreground hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {isChangingPassword ? "Changing..." : "Change password"}
+              {isChangingPassword
+                ? hasPassword
+                  ? "Changing..."
+                  : "Setting..."
+                : hasPassword
+                  ? "Change password"
+                  : "Set password"}
             </button>
           </div>
         </form>

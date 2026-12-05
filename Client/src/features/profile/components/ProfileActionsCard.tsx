@@ -2,12 +2,14 @@ import Icon from "../../../components/ui/Icon";
 import ProfileCard from "./ProfileCard";
 
 interface ProfileActionsCardProps {
+  hasPassword: boolean;
   onEdit: () => void;
   onOpenPassword: () => void;
   onOpenCookiePreferences: () => void;
   onOpenDelete: () => void;
 }
 export default function ProfileActionsCard({
+  hasPassword,
   onEdit,
   onOpenPassword,
   onOpenCookiePreferences,
@@ -30,7 +32,7 @@ export default function ProfileActionsCard({
           className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-left text-sm font-medium text-ink transition-colors hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean"
         >
           <Icon name="lock" className="text-xl text-ink-muted" />
-          Change password
+          {hasPassword ? "Change password" : "Set password"}
         </button>
         <button
           type="button"

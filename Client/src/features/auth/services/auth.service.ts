@@ -98,4 +98,13 @@ export const authService = {
 
     return response;
   },
+  setPassword: async (data: { new_password: string }) => {
+  const response = await authApi.setPassword(data);
+
+  if (!response.success) {
+    throw new Error(response.message || "Unable to set password.");
+  }
+
+  return response;
+},
 };
