@@ -5,7 +5,7 @@ import { HTTP_STATUS } from '../constants/http.constants.js';
 import { AppError } from '../errors/AppError.js';
 
 export const validate = (schema: z.ZodType): RequestHandler => {
-  return (req, _res, next) => {
+  return (req, res, next) => {
     const result = schema.safeParse({
       body: req.body,
       params: req.params,
@@ -13,14 +13,22 @@ export const validate = (schema: z.ZodType): RequestHandler => {
     });
 
     if (!result.success) {
-      const message = result.error.issues
-        .map((issue) => {
-          const path = issue.path.join('.');
-          return `${path}: ${issue.message}`;
-        })
+      const details = result.error.issues.map((issue) => ({
+        path: issue.path.join('.'),
+        message: issue.message,
+      }));
+      const message = details
+        .map((issue) => `${issue.path}: ${issue.message}`)
         .join(', ');
 
-      return next(new AppError(message, HTTP_STATUS.BAD_REQUEST));
+      return next(
+        new AppError(
+          message || 'Request validation failed',
+          HTTP_STATUS.BAD_REQUEST,
+          true,
+          details,
+        ),
+      );
     }
 
     const validatedData = result.data as {
@@ -29,6 +37,7 @@ export const validate = (schema: z.ZodType): RequestHandler => {
       query?: unknown;
     };
 
+    res.locals.validated = validatedData;
     if (validatedData.body !== undefined) {
       req.body = validatedData.body;
     }

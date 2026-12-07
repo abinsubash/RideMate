@@ -69,6 +69,11 @@ const userSchema = new Schema<IUser>(
       trim: true,
     },
 
+    profile_image_key: {
+      type: String,
+      trim: true,
+    },
+
     roles: {
       type: [String],
       enum: USER_ROLES,
@@ -112,6 +117,20 @@ const userSchema = new Schema<IUser>(
 
     suspended_at: {
       type: Date,
+    },
+
+    suspension_until: {
+      type: Date,
+    },
+
+    suspended_by: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+    },
+
+    active_suspension_id: {
+      type: Schema.Types.ObjectId,
+      ref: 'UserSuspension',
     },
 
     passenger_rating_avg: {
@@ -165,5 +184,9 @@ const userSchema = new Schema<IUser>(
     versionKey: false,
   },
 );
+
+userSchema.index({ status: 1, suspension_until: 1 });
+userSchema.index({ created_at: -1, _id: 1 });
+userSchema.index({ roles: 1, created_at: -1 });
 
 export const User = model<IUser>('User', userSchema);

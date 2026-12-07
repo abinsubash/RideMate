@@ -1,0 +1,3 @@
+export const MIN_SUSPENSION_HOURS = 1;
+export const MAX_SUSPENSION_HOURS = 24 * 90;
+export const RECENT_REGISTRATION_DAYS = 30;

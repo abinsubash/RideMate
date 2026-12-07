@@ -1,7 +1,8 @@
 import { AppError } from '../../../shared/errors/AppError.js';
-import { userRepository } from '../../users/repositories/user.repository.js';
 import { tokenService } from './token.service.js';
 import { refreshTokenService } from './refreshToken.service.js';
+import { getProfileImageUrl } from '../../users/utils/profileImageUrl.js';
+import { userSuspensionService } from '../../users/services/suspension/userSuspension.service.js';
 
 interface RefreshInput {
   refreshToken: string;
@@ -26,11 +27,16 @@ export const refreshService = {
     }
 
     // 3. Find the user
-    const user = await userRepository.findById(payload.userId);
+    const user = await userSuspensionService.resolveCurrentUser(payload.userId);
 
-    if (!user || user.status !== 'ACTIVE') {
+    if (!user || user.status !== 'ACTIVE' || user.deleted_at) {
       await refreshTokenService.revoke(refreshToken);
+      await userSuspensionService.requireActiveUser(payload.userId);
       throw new AppError('User account is not active', 403);
+    }
+
+    if (!(await refreshTokenService.exists(refreshToken))) {
+      throw new AppError('Refresh token has been revoked', 401);
     }
 
     // 4. Generate new tokens
@@ -52,6 +58,7 @@ export const refreshService = {
         roles: user.roles,
         current_role: user.current_role,
         email_verified: user.email_verified,
+        avatar_url: getProfileImageUrl(user),
       },
     };
   },

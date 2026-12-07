@@ -18,5 +18,6 @@ export function mapAuthUserToProfile(user: AuthUser): ProfileDetails {
         })
       : "",
     bio: user.bio ?? "",
+    avatarUrl: user.avatar_url ?? "",
   };
 }

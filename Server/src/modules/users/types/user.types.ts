@@ -1,8 +1,10 @@
+import type { Types } from 'mongoose';
+
 export const GENDERS = ['MALE', 'FEMALE', 'OTHER'] as const;
 
 export type Gender = (typeof GENDERS)[number];
 
-export const USER_ROLES = ['PASSENGER', 'DRIVER'] as const;
+export const USER_ROLES = ['PASSENGER', 'DRIVER', 'ADMIN'] as const;
 
 export type UserRole = (typeof USER_ROLES)[number];
 
@@ -26,6 +28,7 @@ export interface IUser {
   location?: string;
   bio?: string;
   avatar_url?: string;
+  profile_image_key?: string;
 
   roles: UserRole[];
   current_role: CurrentRole;
@@ -38,6 +41,9 @@ export interface IUser {
   status: UserStatus;
   suspended_reason?: string;
   suspended_at?: Date;
+  suspension_until?: Date;
+  suspended_by?: Types.ObjectId;
+  active_suspension_id?: Types.ObjectId;
 
   passenger_rating_avg: number;
   passenger_rating_count: number;

@@ -22,6 +22,21 @@ const envSchema = z.object({
   ACCESS_TOKEN_SECRET: z
     .string()
     .min(64, 'Access token secret must be at least 64 characters'),
+  DRIVER_DATA_ENCRYPTION_KEY: z
+    .string()
+    .regex(
+      /^[A-Za-z0-9+/]{43}=$/,
+      'Driver data encryption key must be a base64-encoded 32-byte key',
+    )
+    .refine(
+      (key) => Buffer.from(key, 'base64').length === 32,
+      'Driver data encryption key must decode to 32 bytes',
+    ),
+  PRIVATE_STORAGE_ROOT: z.string().min(1).default('./private-uploads'),
+  PROFILE_IMAGE_STORAGE_ROOT: z
+    .string()
+    .min(1)
+    .default('./profile-images'),
 
   REFRESH_TOKEN_SECRET: z
     .string()

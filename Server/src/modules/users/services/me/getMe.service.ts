@@ -1,5 +1,6 @@
 import { AppError } from '../../../../shared/errors/AppError.js';
 import { userRepository } from '../../repositories/user.repository.js';
+import { getProfileImageUrl } from '../../utils/profileImageUrl.js';
 
 export const getMeService = {
   execute: async (userId: string) => {
@@ -19,7 +20,7 @@ export const getMeService = {
       date_of_birth: user.date_of_birth,
       location: user.location ?? '',
       bio: user.bio ?? '',
-      avatar_url: user.avatar_url ?? '',
+      avatar_url: getProfileImageUrl(user),
       roles: user.roles,
       current_role: user.current_role,
       email_verified: user.email_verified,

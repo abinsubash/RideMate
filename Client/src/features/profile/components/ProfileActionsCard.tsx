@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Icon from "../../../components/ui/Icon";
 import ProfileCard from "./ProfileCard";
 
@@ -18,6 +19,13 @@ export default function ProfileActionsCard({
   return (
     <ProfileCard id="profile-actions" title="Account actions">
       <div className="flex flex-col gap-2">
+        <Link
+          to="/become-driver"
+          className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-left text-sm font-medium text-ink transition-colors hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean"
+        >
+          <Icon name="directions_car" className="text-xl text-ink-muted" />
+          Become a Driver
+        </Link>
         <button
           type="button"
           onClick={onEdit}

@@ -135,4 +135,13 @@ export const authApi = {
 
   return response.data;
 },
+updateCurrentRole: async (
+  current_role: "PASSENGER" | "DRIVER",
+): Promise<MeResponse> => {
+  const response = await apiClient.patch<MeResponse>(
+    "/users/me/current-role",
+    { current_role },
+  );
+  return response.data;
+},
 };

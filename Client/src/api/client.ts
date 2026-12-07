@@ -1,5 +1,32 @@
 import axios from "axios";
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function getValidationErrorMessage(errors: unknown): string | undefined {
+  if (!Array.isArray(errors)) return undefined;
+
+  const messages = errors
+    .map((error: unknown) => {
+      if (!isRecord(error)) return "";
+      if (
+        typeof error.path !== "string" ||
+        typeof error.message !== "string"
+      ) {
+        return "";
+      }
+      return error.message;
+    })
+    .filter(Boolean);
+
+  return messages.length > 0 ? messages.join(", ") : undefined;
+}
+
+function removeRequestBodyPath(message: string): string {
+  return message.replace(/(^|,\s*)body\.[\w.[\]]+:\s*/g, "$1");
+}
+
 const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
   withCredentials: true,
@@ -28,15 +55,21 @@ apiClient.interceptors.response.use(
   (response) => response,
   (error: unknown) => {
     if (axios.isAxiosError(error)) {
-      const responseData = error.response?.data as
-        { message?: unknown } | undefined;
+      const responseData = error.response?.data;
+      const validationMessage = isRecord(responseData)
+        ? getValidationErrorMessage(responseData.errors)
+        : undefined;
+      const serverMessage =
+        isRecord(responseData) && typeof responseData.message === "string"
+          ? removeRequestBodyPath(responseData.message)
+          : undefined;
 
       const message =
-        typeof responseData?.message === "string"
-          ? responseData.message
-          : error.response
-            ? "Something went wrong. Please try again."
-            : "Unable to connect to the server. Please check your connection.";
+        validationMessage ??
+        serverMessage ??
+        (error.response
+          ? "Something went wrong. Please try again."
+          : "Unable to connect to the server. Please check your connection.");
 
       return Promise.reject(new Error(message));
     }

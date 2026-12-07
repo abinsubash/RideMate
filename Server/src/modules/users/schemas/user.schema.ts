@@ -1,6 +1,6 @@
 
 import { z } from 'zod';
-import { GENDERS } from '../types/user.types.js';
+import { CURRENT_ROLES, GENDERS } from '../types/user.types.js';
 
 // Shared password validation for Set Password and Change Password.
 const newPasswordSchema = z
@@ -92,3 +92,15 @@ export const setPasswordSchema = z
   .strict();
 
 export type SetPasswordInput = z.infer<typeof setPasswordSchema>['body'];
+
+export const currentRoleSchema = z
+  .object({
+    body: z
+      .object({
+        current_role: z.enum(CURRENT_ROLES),
+      })
+      .strict(),
+    params: z.object({}).strict().optional(),
+    query: z.object({}).strict().optional(),
+  })
+  .strict();

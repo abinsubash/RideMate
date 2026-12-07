@@ -24,3 +24,9 @@ Thumbs.db
 
 # Coverage
 coverage/
+
+# Private uploaded documents
+Server/private-uploads/
+
+# Public profile images (served only through the profile-image endpoint)
+Server/profile-images/

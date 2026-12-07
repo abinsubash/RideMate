@@ -1,22 +1,18 @@
 import Icon from "../../../components/ui/Icon";
+import ProfileAvatar from "./ProfileAvatar";
 import type { ProfileDetails } from "../types/profile.types";
 
 interface ProfileOverviewProps {
   profile: ProfileDetails;
   onEdit: () => void;
+  onChangeAvatar: () => void;
 }
 
 export default function ProfileOverview({
   profile,
   onEdit,
+  onChangeAvatar,
 }: ProfileOverviewProps) {
-  const initials = profile.name
-    .split(/\s+/)
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
   return (
     <section className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
       <div className="h-28 bg-gradient-to-r from-brand-tint via-surface to-amber-tint sm:h-36" />
@@ -24,13 +20,12 @@ export default function ProfileOverview({
       <div className="px-5 pb-6 sm:px-7">
         <div className="-mt-12 flex flex-col gap-5 sm:-mt-14 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end">
-            <div
-              className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-4 border-surface bg-brand-tint text-2xl font-bold text-ocean shadow-md sm:h-28 sm:w-28"
-              aria-label={`${profile.name} profile initials`}
-              role="img"
-            >
-              {initials}
-            </div>
+            <ProfileAvatar
+              name={profile.name}
+              imageUrl={profile.avatarUrl}
+              size="profile"
+              onClick={onChangeAvatar}
+            />
 
             <div className="pb-1">
               <h1 className="text-2xl font-bold text-ink sm:text-3xl">

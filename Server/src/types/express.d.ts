@@ -5,6 +5,14 @@ declare global {
         userId: string;
       };
     }
+
+    interface Locals {
+      validated?: {
+        body?: unknown;
+        params?: unknown;
+        query?: unknown;
+      };
+    }
   }
 }
 

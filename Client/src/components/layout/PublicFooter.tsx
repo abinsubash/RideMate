@@ -1,5 +1,6 @@
 import Logo from "../branding/Logo";
 import { useCookieConsent } from "../common/CookieConsent";
+import { Link } from "react-router-dom";
 interface FooterLink {
   label: string;
   href: string;
@@ -68,6 +69,18 @@ export default function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-6 text-sm text-footer-muted">
           <p>
             © {new Date().getFullYear()} RideMate. All rights reserved.
+            <Link
+              to="/privacy-policy"
+              className="ml-3 underline underline-offset-2 hover:text-white"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              to="/terms-and-conditions"
+              className="ml-3 underline underline-offset-2 hover:text-white"
+            >
+              Terms and Conditions
+            </Link>
             <button
               type="button"
               onClick={openPreferences}

@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import { authService } from "../services/auth.service";
 import { setAccessToken } from "../../../api/client";
@@ -19,6 +19,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setAccessToken(token);
     setUser(authenticatedUser);
   }
+
+  const updateUser = useCallback((authenticatedUser: AuthUser) => {
+    setUser(authenticatedUser);
+  }, []);
+
   async function logout() {
     try {
       await authService.logout();
@@ -64,6 +69,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     isAuthenticated: Boolean(accessToken && user),
     isLoading,
     login,
+    updateUser,
     logout,
   };
 

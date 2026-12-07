@@ -49,4 +49,5 @@ export interface ProfileDetails {
   location: string;
   memberSince: string;
   bio: string;
+  avatarUrl?: string;
 }

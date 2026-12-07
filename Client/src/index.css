@@ -45,6 +45,14 @@
   --color-amber-tint: var(--amber-tint);
   --color-footer: var(--footer);
   --color-footer-muted: var(--footer-muted);
+  --color-driver-teal: var(--driver-teal);
+  --color-driver-teal-deep: var(--driver-teal-deep);
+  --color-driver-tint: var(--driver-tint);
+  --color-driver-navy: var(--driver-navy);
+  --color-driver-canvas: var(--driver-canvas);
+  --color-driver-muted: var(--driver-muted);
+  --color-driver-outline: var(--driver-outline);
+  --color-driver-amber: var(--driver-amber);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -80,6 +88,14 @@
   --amber-tint: #fff7d6;
   --footer: #063b56;
   --footer-muted: #b8d0e0;
+  --driver-teal: #0f9d8a;
+  --driver-teal-deep: #006b5d;
+  --driver-tint: #e6f4ef;
+  --driver-navy: #0b1f33;
+  --driver-canvas: #f7fafc;
+  --driver-muted: #5b6b7c;
+  --driver-outline: #e2e8f0;
+  --driver-amber: #ffb703;
   --radius: 0.625rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #263b50;
@@ -117,6 +133,14 @@
   --amber-tint: #3a2f13;
   --footer: #07101d;
   --footer-muted: #a5b5c8;
+  --driver-teal: #2dd4bf;
+  --driver-teal-deep: #2dd4bf;
+  --driver-tint: #13353a;
+  --driver-navy: #e6edf5;
+  --driver-canvas: #0b1220;
+  --driver-muted: #9fb0c3;
+  --driver-outline: #223250;
+  --driver-amber: #ffb703;
   --sidebar: #101f33;
   --sidebar-foreground: #eaf2fa;
   --sidebar-primary: #35c5f2;

@@ -71,3 +71,10 @@ export default defineConfig([
   },
 ]);
 ```
+
+## Legal content
+
+The legal documents in `src/features/legal/` are drafts. Obtain qualified legal
+review, confirm the applicable operator and contact details, and replace the
+date, contact and jurisdiction placeholders before publishing them in
+production.

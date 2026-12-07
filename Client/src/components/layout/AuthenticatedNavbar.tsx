@@ -5,10 +5,32 @@ import Logo from "../branding/Logo";
 import Icon from "../ui/Icon";
 import ThemeToggleButton from "../theme/ThemeToggleButton";
 import { useAuth } from "../../features/auth/context/useAuth";
+import ProfileAvatar from "../../features/profile/components/ProfileAvatar";
+import { authApi } from "../../features/auth/api/auth.api";
 
 export default function AuthenticatedNavbar() {
   const [open, setOpen] = useState(false);
-  const { user, logout } = useAuth();
+  const { user, logout, updateUser } = useAuth();
+  const [modeError, setModeError] = useState("");
+  const [switchingMode, setSwitchingMode] = useState(false);
+
+  async function handleModeSwitch() {
+    if (!user || switchingMode) return;
+    setModeError("");
+    setSwitchingMode(true);
+    try {
+      const current_role =
+        user.current_role === "DRIVER" ? "PASSENGER" : "DRIVER";
+      const response = await authApi.updateCurrentRole(current_role);
+      updateUser(response.data.user);
+    } catch (error) {
+      setModeError(
+        error instanceof Error ? error.message : "Unable to switch mode.",
+      );
+    } finally {
+      setSwitchingMode(false);
+    }
+  }
 
   async function handleLogout() {
     try {
@@ -41,7 +63,32 @@ export default function AuthenticatedNavbar() {
 
         {/* Desktop actions */}
         <div className="hidden items-center gap-4 md:flex">
+          {user?.roles.includes("DRIVER") && (
+            <button
+              type="button"
+              onClick={() => void handleModeSwitch()}
+              disabled={switchingMode}
+              className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink-muted hover:bg-canvas disabled:opacity-60"
+            >
+              {switchingMode
+                ? "Switching…"
+                : user.current_role === "DRIVER"
+                  ? "Switch to Passenger"
+                  : "Switch to Driver"}
+            </button>
+          )}
           <ThemeToggleButton />
+          <Link
+            to="/profile"
+            aria-label="Open your profile"
+            className="rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+          >
+            <ProfileAvatar
+              name={user?.name ?? "User"}
+              imageUrl={user?.avatar_url}
+              size="navigation"
+            />
+          </Link>
           <span className="text-sm font-medium text-ink">{user?.name}</span>
           <button
             type="button"
@@ -54,7 +101,28 @@ export default function AuthenticatedNavbar() {
 
         {/* Mobile actions */}
         <div className="flex items-center gap-2 md:hidden">
+          {user?.roles.includes("DRIVER") && (
+            <button
+              type="button"
+              onClick={() => void handleModeSwitch()}
+              disabled={switchingMode}
+              className="rounded-full border border-line px-3 py-2 text-xs font-semibold text-ink-muted disabled:opacity-60"
+            >
+              {user.current_role === "DRIVER" ? "Passenger" : "Driver"}
+            </button>
+          )}
           <ThemeToggleButton />
+          <Link
+            to="/profile"
+            aria-label="Open your profile"
+            className="rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+          >
+            <ProfileAvatar
+              name={user?.name ?? "User"}
+              imageUrl={user?.avatar_url}
+              size="navigation"
+            />
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
@@ -65,6 +133,11 @@ export default function AuthenticatedNavbar() {
             <Icon name={open ? "close" : "menu"} className="text-3xl" />
           </button>
         </div>
+        {modeError && (
+          <p className="border-t border-line bg-surface px-5 py-2 text-center text-sm text-error" role="alert">
+            {modeError}
+          </p>
+        )}
       </div>
 
       {/* Mobile menu */}

@@ -1,8 +1,9 @@
-import { useId, useState } from "react";
+import { useId } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../../ui/Icon";
 import type { NavigationLink, NavigationUser } from "../types/navigation.types";
 import useDismissableMenu from "./useDismissableMenu";
+import ProfileAvatar from "../../../features/profile/components/ProfileAvatar";
 
 interface ProfileMenuProps {
   user: NavigationUser;
@@ -11,15 +12,6 @@ interface ProfileMenuProps {
   mobile?: boolean;
   verificationLabel?: string;
   onNavigate?: () => void;
-}
-
-function getInitials(name: string): string {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("");
 }
 
 export default function ProfileMenu({
@@ -156,21 +148,11 @@ export default function ProfileMenu({
 }
 
 function UserAvatar({ user }: { user: NavigationUser }) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const showImage = Boolean(user.avatarUrl) && !imageFailed;
-
   return (
-    <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-tint text-xs font-bold text-ocean">
-      {showImage ? (
-        <img
-          src={user.avatarUrl}
-          alt=""
-          className="h-full w-full object-cover"
-          onError={() => setImageFailed(true)}
-        />
-      ) : (
-        getInitials(user.name)
-      )}
-    </span>
+    <ProfileAvatar
+      name={user.name}
+      imageUrl={user.avatarUrl}
+      size="navigation"
+    />
   );
 }

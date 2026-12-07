@@ -13,6 +13,8 @@ import type { ProfileDetails } from "../types/profile.types";
 import { mapAuthUserToProfile } from "../utils/profile.mapper";
 import { useAuth } from "../../auth/context/useAuth";
 import AuthenticatedNavbar from "../../../components/layout/AuthenticatedNavbar";
+import ProfileImageUploadDialog from "../components/ProfileImageUploadDialog";
+import { useProfileImage } from "../hooks/useProfileImage";
 const emptyProfile: ProfileDetails = {
   name: "",
   email: "",
@@ -30,10 +32,18 @@ export default function ProfilePage() {
   const [error, setError] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [dialog, setDialog] = useState<ProfileDialogName>(null);
+  const [isProfileImageDialogOpen, setIsProfileImageDialogOpen] =
+    useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [passwordError, setPasswordError] = useState("");
   const { logout } = useAuth();
+  const {
+    isSaving: isSavingProfileImage,
+    error: profileImageError,
+    upload: uploadProfileImage,
+    remove: removeProfileImage,
+  } = useProfileImage();
   const { openPreferences } = useCookieConsent();
   const [hasPassword, setHasPassword] = useState(false);
   const handleCloseDialog = useCallback(() => {
@@ -73,7 +83,23 @@ export default function ProfilePage() {
     } finally {
       setIsSaving(false);
     }
+
   }
+
+  async function handleProfileImageUpload(file: File): Promise<boolean> {
+    const updatedUser = await uploadProfileImage(file);
+    if (!updatedUser) return false;
+    setProfile(mapAuthUserToProfile(updatedUser));
+    return true;
+  }
+
+  async function handleProfileImageRemove(): Promise<boolean> {
+    const updatedUser = await removeProfileImage();
+    if (!updatedUser) return false;
+    setProfile(mapAuthUserToProfile(updatedUser));
+    return true;
+  }
+
   async function handleChangePassword(data: {
     current_password: string;
     new_password: string;
@@ -193,6 +219,7 @@ export default function ProfilePage() {
             <ProfileOverview
               profile={profile}
               onEdit={() => setDialog("edit")}
+              onChangeAvatar={() => setIsProfileImageDialogOpen(true)}
             />
 
             <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(19rem,0.65fr)]">
@@ -239,20 +266,33 @@ export default function ProfilePage() {
         </div>
       </footer>
 
-      <ProfileDialogs
-        dialog={dialog}
-        profile={profile}
-        penalties={[]}
-        isSaving={isSaving}
-        hasPassword={hasPassword}
-        onSetPassword={handleSetPassword}
-        saveError={saveError}
-        isChangingPassword={isChangingPassword}
-        passwordError={passwordError}
-        onClose={handleCloseDialog}
-        onSave={handleSaveProfile}
-        onChangePassword={handleChangePassword}
-      />
+      {dialog && (
+        <ProfileDialogs
+          key={dialog}
+          dialog={dialog}
+          profile={profile}
+          penalties={[]}
+          isSaving={isSaving}
+          hasPassword={hasPassword}
+          onSetPassword={handleSetPassword}
+          saveError={saveError}
+          isChangingPassword={isChangingPassword}
+          passwordError={passwordError}
+          onClose={handleCloseDialog}
+          onSave={handleSaveProfile}
+          onChangePassword={handleChangePassword}
+        />
+      )}
+      {isProfileImageDialogOpen && (
+        <ProfileImageUploadDialog
+          currentAvatarUrl={profile.avatarUrl}
+          isSaving={isSavingProfileImage}
+          error={profileImageError}
+          onClose={() => setIsProfileImageDialogOpen(false)}
+          onUpload={handleProfileImageUpload}
+          onRemove={handleProfileImageRemove}
+        />
+      )}
     </div>
   );
 }

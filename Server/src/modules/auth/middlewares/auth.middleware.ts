@@ -1,8 +1,9 @@
 import type { RequestHandler } from 'express';
 import { AppError } from '../../../shared/errors/AppError.js';
 import { tokenService } from '../services/token.service.js';
+import { userSuspensionService } from '../../users/services/suspension/userSuspension.service.js';
 
-export const authenticate: RequestHandler = (req, _res, next) => {
+export const authenticate: RequestHandler = async (req, _res, next) => {
   const authorization = req.headers.authorization;
 
   if (!authorization || !authorization.startsWith('Bearer ')) {
@@ -15,11 +16,14 @@ export const authenticate: RequestHandler = (req, _res, next) => {
     throw new AppError('Access token is required', 401);
   }
 
+  let payload: { userId: string };
   try {
-    const payload = tokenService.verifyAccessToken(token);
-    req.user = { userId: payload.userId };
-    next();
+    payload = tokenService.verifyAccessToken(token);
   } catch {
     throw new AppError('Invalid or expired access token', 401);
   }
+
+  await userSuspensionService.requireActiveUser(payload.userId);
+  req.user = { userId: payload.userId };
+  next();
 };

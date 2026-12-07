@@ -123,12 +123,13 @@ const seedVehicleCatalog = async (): Promise<void> => {
           model: vehicle.model,
         },
         update: {
-          $set: {
+          $setOnInsert: {
             ...vehicle,
             is_active: true,
           },
         },
         upsert: true,
+        collation: { locale: 'en', strength: 2 },
       },
     }));
 

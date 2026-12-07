@@ -3,6 +3,8 @@ import { userRepository } from '../../users/repositories/user.repository.js';
 import { googleService } from './google.service.js';
 import { tokenService } from './token.service.js';
 import { refreshTokenService } from './refreshToken.service.js';
+import { getProfileImageUrl } from '../../users/utils/profileImageUrl.js';
+import { userSuspensionService } from '../../users/services/suspension/userSuspension.service.js';
 
 interface GoogleLoginInput {
   idToken: string;
@@ -42,10 +44,7 @@ export const googleAuthService = {
       throw new AppError('Unable to authenticate with Google', 401);
     }
 
-    // 4. Check account status
-    if (user.status !== 'ACTIVE') {
-      throw new AppError('Your account is not active', 403);
-    }
+    await userSuspensionService.requireActiveUser(user.id);
 
     // 5. Generate RideMate JWT tokens
     const accessToken = tokenService.generateAccessToken(user.id);
@@ -65,6 +64,7 @@ export const googleAuthService = {
         roles: user.roles,
         current_role: user.current_role,
         email_verified: user.email_verified,
+        avatar_url: getProfileImageUrl(user),
       },
     };
   },

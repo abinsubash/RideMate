@@ -1,11 +1,12 @@
 import { Schema, model } from 'mongoose';
+import { VEHICLE_TYPES } from '../types/vehicleCatalog.types.js';
 import type { IVehicleCatalog } from '../types/vehicleCatalog.types.js';
 
 const vehicleCatalogSchema = new Schema<IVehicleCatalog>(
   {
     type: {
       type: String,
-      enum: ['BIKE', 'AUTO', 'CAR'],
+      enum: VEHICLE_TYPES,
       required: true,
     },
     make: {
@@ -27,17 +28,27 @@ const vehicleCatalogSchema = new Schema<IVehicleCatalog>(
       type: Boolean,
       default: true,
     },
-    created_at: {
-      type: Date,
-      default: Date.now,
+    deactivation_reason: {
+      type: String,
+      trim: true,
+      maxlength: 500,
     },
   },
   {
+    timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' },
     versionKey: false,
   },
 );
 
-vehicleCatalogSchema.index({ type: 1, make: 1, model: 1 }, { unique: true });
+vehicleCatalogSchema.index(
+  { type: 1, make: 1, model: 1 },
+  {
+    unique: true,
+    name: 'vehicle_catalog_type_make_model_ci_unique',
+    collation: { locale: 'en', strength: 2 },
+  },
+);
+vehicleCatalogSchema.index({ is_active: 1, type: 1, make: 1, model: 1 });
 
 export const VehicleCatalog = model<IVehicleCatalog>(
   'VehicleCatalog',

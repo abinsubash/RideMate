@@ -8,5 +8,7 @@ export interface IVehicleCatalog {
   model: string;
   max_seats: number;
   is_active: boolean;
+  deactivation_reason?: string;
   created_at: Date;
+  updated_at: Date;
 }
